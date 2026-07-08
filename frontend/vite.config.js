@@ -19,6 +19,10 @@ export default defineConfig(({ mode }) => {
       htmlPlugin(mode),
       viteCompression(),
     ],
+    // Added: force pre-bundle react-window (CJS) so named exports work in Vite
+    optimizeDeps: {
+      include: ['react-window'],
+    },
   };
 });
 function setEnv(mode) {
